@@ -1,0 +1,50 @@
+name: "ShopSavvy Price Check"
+description: "Check product prices across retailers using ShopSavvy. Get current prices, compare across retailers, and post results as PR comments."
+author: "ShopSavvy"
+branding:
+  icon: "shopping-cart"
+  color: "green"
+
+inputs:
+  api-key:
+    description: "ShopSavvy Data API key"
+    required: true
+  command:
+    description: "Command to run: search, price, history, deals"
+    required: true
+    default: "price"
+  identifier:
+    description: "Product identifier (ASIN, barcode, URL) - required for price/history commands"
+    required: false
+  query:
+    description: "Search query - required for search command"
+    required: false
+  limit:
+    description: "Maximum number of results"
+    required: false
+    default: "10"
+  days:
+    description: "Days of price history (for history command)"
+    required: false
+    default: "30"
+  retailer:
+    description: "Filter by retailer name"
+    required: false
+  comment-on-pr:
+    description: "Post results as a PR comment (true/false)"
+    required: false
+    default: "false"
+
+outputs:
+  result:
+    description: "JSON result from the API"
+  lowest-price:
+    description: "Lowest price found (for price command)"
+  retailer:
+    description: "Retailer with the lowest price"
+  offer-count:
+    description: "Number of offers found"
+
+runs:
+  using: "node20"
+  main: "dist/index.js"

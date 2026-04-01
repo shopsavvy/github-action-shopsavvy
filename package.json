@@ -1,0 +1,17 @@
+{
+  "name": "github-action-shopsavvy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action for ShopSavvy price monitoring",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "bun build src/index.ts --target node --outfile dist/index.js --bundle",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@actions/core": "^1.10.1",
+    "@actions/github": "^6.0.0",
+    "@shopsavvy/sdk": "latest"
+  },
+  "license": "MIT"
+}
